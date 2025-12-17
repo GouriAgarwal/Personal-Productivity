@@ -1,0 +1,256 @@
+/* --- 1. CSS Variables for Theme --- */
+:root {
+    /* Light Mode Palette */
+    --color-primary: #1E3A8A; /* Deep Blue */
+    --color-secondary: #14B8A6; /* Vibrant Teal */
+    --color-accent: #F97316; /* Warm Orange */
+    --color-background: #F9FAFB; /* Light Gray */
+    --color-card-background: #FFFFFF;
+    --color-text: #1F2937; /* Dark Gray for readability */
+    --color-text-secondary: #4B5563;
+    --color-border: #E5E7EB;
+
+    /* Typography */
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Spacing/Radius */
+    --spacing-lg: 2rem;
+    --spacing-md: 1.5rem;
+    --spacing-sm: 1rem;
+    --border-radius: 0.5rem;
+    --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+}
+
+/* --- Dark Mode Override --- */
+.dark-mode {
+    --color-background: #111827; /* Charcoal */
+    --color-card-background: #1F2937;
+    --color-text: #F9FAFB; /* White */
+    --color-text-secondary: #D1D5DB;
+    --color-border: #374151;
+}
+
+/* --- 2. Global Resets & Typography --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-background);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s; /* Smooth theme transition */
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.dark-mode h1, .dark-mode h2, .dark-mode h3 {
+    color: var(--color-secondary); /* Use secondary color for headings in dark mode */
+}
+
+/* --- 3. Navigation Bar --- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background-color: var(--color-card-background);
+    box-shadow: var(--shadow-card);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.nav-links a, .nav-settings a, .nav-settings button {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: var(--spacing-md);
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--border-radius);
+    transition: color 0.2s, background-color 0.2s;
+    display: inline-flex;
+    align-items: center;
+}
+
+.nav-links a i, .nav-settings button i {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: 0.4rem;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--color-primary);
+    background-color: var(--color-background);
+}
+
+.nav-settings button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+.nav-settings button:hover {
+    color: var(--color-primary);
+}
+
+/* --- 4. Layout & Components (Cards) --- */
+.dashboard-container {
+    padding: var(--spacing-lg);
+    display: grid;
+    /* Responsive Grid Layout */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background-color: var(--color-card-background);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-card);
+    border-left: 5px solid var(--color-secondary); /* Subtle design touch */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px -1px rgba(0, 0, 0, 0.15), 0 3px 6px -2px rgba(0, 0, 0, 0.08);
+}
+
+/* Adjust card spans for visual appeal */
+.quote-section {
+    grid-column: 1 / -1; /* Full width for the quote */
+    text-align: center;
+    border-left: 5px solid var(--color-primary);
+}
+.quote-text {
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--color-primary);
+    margin-top: var(--spacing-sm);
+}
+.dark-mode .quote-text {
+    color: var(--color-secondary);
+}
+.quote-author {
+    color: var(--color-text-secondary);
+}
+
+/* --- 5. Buttons --- */
+.cta-button, .secondary-button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s;
+}
+
+.cta-button {
+    background-color: var(--color-accent); /* Warm Orange Accent */
+    color: white;
+    margin-top: var(--spacing-sm);
+}
+
+.cta-button:hover {
+    background-color: #E06413; /* Slightly darker orange */
+    transform: translateY(-1px);
+}
+
+.secondary-button {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    padding: 0.65rem 1.4rem;
+}
+
+.secondary-button:hover {
+    background-color: var(--color-primary);
+    color: var(--color-card-background);
+}
+
+/* --- 6. Specific Components --- */
+
+/* Progress Bar */
+.progress-bar-container {
+    height: 8px;
+    background-color: var(--color-border);
+    border-radius: 4px;
+    margin: var(--spacing-sm) 0;
+    overflow: hidden;
+}
+.progress-bar {
+    height: 100%;
+    background-color: var(--color-secondary);
+    transition: width 0.5s ease-in-out;
+}
+
+/* Habits List */
+.habit-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+}
+.habit-item.completed {
+    color: var(--color-secondary);
+    font-weight: 500;
+}
+.habit-item i {
+    color: var(--color-secondary);
+}
+
+/* Quick Note */
+.quick-note-card textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 0.75rem;
+    margin-bottom: var(--spacing-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    resize: vertical;
+    transition: border-color 0.2s;
+}
+
+.quick-note-card textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
+
+/* Responsive adjustment for the dashboard grid */
+@media (max-width: 768px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+    .navbar {
+        flex-direction: column;
+    }
+    .nav-links {
+        margin-top: var(--spacing-sm);
+    }
+}

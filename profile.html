@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow Pro - Profile & Settings</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/heroicons"></script>
+</head>
+<body class="light-mode">
+    <nav class="navbar">
+        <div class="logo">FocusFlow</div>
+        <div class="nav-links">
+            <a href="index.html"><i data-heroicons-name="home"></i> Home</a>
+            <a href="tasks.html"><i data-heroicons-name="clipboard-list"></i> Tasks</a>
+            <a href="goals.html"><i data-heroicons-name="chart-bar"></i> Goals</a>
+            <a href="habits.html"><i data-heroicons-name="check-circle"></i> Habits</a>
+        </div>
+        <div class="nav-settings">
+            <button id="theme-toggle" title="Toggle Theme"><i data-heroicons-name="sun"></i></button>
+            <a href="profile.html" class="active profile-link"><i data-heroicons-name="user-circle"></i> Profile</a>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <h2 class="page-heading">Your Profile & Account Settings</h2>
+
+        <section class="card profile-card">
+            <h3><i data-heroicons-name="user"></i> User Information</h3>
+            <div class="profile-avatar">
+                <i data-heroicons-name="photograph" style="width: 60px; height: 60px;"></i>
+            </div>
+            <p><strong>Name:</strong> Alex Johnson</p>
+            <p><strong>Email:</strong> alex.j@focusflow.com</p>
+            <p><strong>Member Since:</strong> January 2024</p>
+            <button class="secondary-button" style="margin-top: 1rem;">Edit Profile</button>
+        </section>
+
+        <section class="card settings-card">
+            <h3><i data-heroicons-name="cog"></i> Preferences</h3>
+            <div class="setting-item">
+                <label>Default Start Page:</label>
+                <select>
+                    <option>Dashboard</option>
+                    <option>Tasks</option>
+                    <option>Calendar</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <label>Time Zone:</label>
+                <input type="text" value="(GMT+5:30) India Standard Time">
+            </div>
+            <div class="setting-item">
+                <label>Weekly Start Day:</label>
+                <select>
+                    <option>Monday</option>
+                    <option>Sunday</option>
+                </select>
+            </div>
+            <button class="cta-button">Save Changes</button>
+        </section>
+        
+        <section class="card display-settings-card">
+            <h3><i data-heroicons-name="adjustments-vertical"></i> Theme Customization</h3>
+            <p>Switch between light mode for clean readability and dark mode for low-light environments.</p>
+            <div class="setting-item">
+                <label>Current Theme:</label>
+                <span id="current-theme-status">Light Mode</span>
+            </div>
+            <p style="margin-top: 1rem;">**Note:** Use the sun/moon icon in the navigation bar to toggle the theme instantly.</p>
+        </section>
+        
+        <section class="card account-card">
+            <h3><i data-heroicons-name="shield-check"></i> Account Management</h3>
+            <button class="secondary-button">Change Password</button>
+            <button class="secondary-button" style="color: #EF4444; border-color: #EF4444;">Log Out</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow Pro - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/heroicons"></script>
+</head>
+<body class="light-mode">
+    <nav class="navbar">
+        <div class="logo">FocusFlow</div>
+        <div class="nav-links">
+            <a href="index.html" class="active"><i data-heroicons-name="home"></i> Home</a>
+            <a href="tasks.html"><i data-heroicons-name="clipboard-list"></i> Tasks</a>
+            <a href="goals.html"><i data-heroicons-name="chart-bar"></i> Goals</a>
+            <a href="habits.html"><i data-heroicons-name="check-circle"></i> Habits</a>
+            
+            <a href="calendar.html"><i data-heroicons-name="calendar"></i> Calendar</a>
+            <a href="resources.html"><i data-heroicons-name="book-open"></i> Resources</a>
+        </div>
+        <div class="nav-settings">
+            <button id="theme-toggle" title="Toggle Theme"><i data-heroicons-name="sun"></i></button>
+            <a href="profile.html" class="profile-link"><i data-heroicons-name="user-circle"></i> Profile</a>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <section class="card quote-section">
+            <h2>Your Daily Focus</h2>
+            <p class="quote-text">"The secret of getting ahead is getting started."</p>
+            <p class="quote-author">— Mark Twain</p>
+        </section>
+
+        <section class="card tasks-summary-card">
+            <h3><i data-heroicons-name="clipboard-list"></i> Tasks Overview</h3>
+            <p><strong>12</strong> Total Tasks</p>
+            <p class="progress-info"><strong>3</strong> Urgent | <strong>4</strong> Today | <strong>5</strong> Completed</p>
+            <div class="progress-bar-container"><div class="progress-bar" style="width: 42%;"></div></div>
+            <a href="tasks.html" class="cta-button">View All Tasks</a>
+        </section>
+
+        <section class="card goals-progress-card">
+            <h3><i data-heroicons-name="chart-bar"></i> Goals Progress</h3>
+            <ul class="goals-list">
+                <li>Finish Q4 Report <span class="progress-value">85%</span></li>
+                <li>Read 1 Book/Month <span class="progress-value">60%</span></li>
+            </ul>
+            <a href="goals.html" class="secondary-button">Set New Goal</a>
+        </section>
+
+        <section class="card habits-snapshot-card">
+            <h3><i data-heroicons-name="check-circle"></i> Today's Habits</h3>
+            <div class="habit-item completed">Meditate (10 min) <i data-heroicons-name="badge-check"></i></div>
+            <div class="habit-item">Exercise (30 min) <i data-heroicons-name="clock"></i></div>
+            <div class="habit-item">Read (20 pages) <i data-heroicons-name="clock"></i></div>
+            <a href="habits.html" class="secondary-button">Track Your Habits</a>
+        </section>
+
+        <section class="card quick-note-card">
+            <h3><i data-heroicons-name="pencil"></i> Quick Note</h3>
+            <textarea placeholder="Jot down a quick thought..."></textarea>
+            <button class="cta-button">Save Note</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

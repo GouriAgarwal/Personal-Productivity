@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow Pro - Calendar & Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/heroicons"></script>
+    <style>
+        /* Specific CSS for Calendar Page */
+        .calendar-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            grid-column: 1 / -1;
+        }
+        .calendar-controls button {
+            background: var(--color-primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            border: none;
+            cursor: pointer;
+        }
+        .calendar-grid-container {
+            grid-column: 1 / -1;
+            background-color: var(--color-card-background);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--color-border);
+        }
+        .calendar-header {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            border-bottom: 1px solid var(--color-border);
+            text-align: center;
+            font-weight: 600;
+            padding: 0.75rem 0;
+            color: var(--color-primary);
+        }
+        .calendar-body {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+        .day-cell {
+            min-height: 150px;
+            padding: 0.5rem;
+            border-right: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+            overflow: hidden;
+        }
+        .day-cell:last-child {
+            border-right: none;
+        }
+        .day-label {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+        }
+        .day-cell.current-day {
+            background-color: var(--color-background);
+        }
+        .event-item {
+            font-size: 0.8rem;
+            padding: 0.3rem 0.5rem;
+            margin-bottom: 3px;
+            border-radius: 3px;
+            cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .event-task {
+            background-color: #14B8A630; /* Teal background */
+            color: #14B8A6;
+            border-left: 3px solid #14B8A6;
+        }
+        .event-goal {
+            background-color: #F9731630; /* Orange Accent background */
+            color: #F97316;
+            border-left: 3px solid #F97316;
+        }
+        .event-meeting {
+            background-color: #1E3A8A30; /* Blue background */
+            color: #1E3A8A;
+            border-left: 3px solid #1E3A8A;
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <nav class="navbar">
+        <div class="logo">FocusFlow</div>
+        <div class="nav-links">
+            <a href="index.html"><i data-heroicons-name="home"></i> Home</a>
+            <a href="tasks.html"><i data-heroicons-name="clipboard-list"></i> Tasks</a>
+            <a href="goals.html"><i data-heroicons-name="chart-bar"></i> Goals</a>
+            <a href="habits.html"><i data-heroicons-name="check-circle"></i> Habits</a>
+        </div>
+        <div class="nav-settings">
+            <button id="theme-toggle" title="Toggle Theme"><i data-heroicons-name="sun"></i></button>
+            <a href="profile.html" class="profile-link"><i data-heroicons-name="user-circle"></i> Profile</a>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <div class="calendar-controls">
+            <h2 class="page-heading">📅 Week of December 15 - 21, 2025</h2>
+            <div>
+                <button>Previous</button>
+                <button>Next</button>
+                <button class="cta-button">Today</button>
+            </div>
+        </div>
+         
+        <div class="calendar-grid-container">
+            <div class="calendar-header">
+                <div>Monday</div>
+                <div>Tuesday</div>
+                <div>Wednesday</div>
+                <div>Thursday</div>
+                <div>Friday</div>
+                <div>Saturday</div>
+                <div>Sunday</div>
+            </div>
+            
+            <div class="calendar-body">
+                <div class="day-cell">
+                    <div class="day-label">15</div>
+                    <div class="event-item event-task">Finalize V1 Proposal</div>
+                    <div class="event-item event-meeting">10:00 AM Team Sync</div>
+                </div>
+                
+                <div class="day-cell">
+                    <div class="day-label">16</div>
+                    <div class="event-item event-task">Review Q4 Analytics</div>
+                </div>
+                
+                <div class="day-cell current-day" style="border: 2px solid var(--color-accent);">
+                    <div class="day-label" style="color: var(--color-accent);">17</div>
+                    <div class="event-item event-task">Send Follow-up Email</div>
+                    <div class="event-item event-goal">Milestone: Backend Setup</div>
+                </div>
+                
+                <div class="day-cell">
+                    <div class="day-label">18</div>
+                    <div class="event-item event-meeting">11:00 AM Client Call</div>
+                    <div class="event-item event-task">Prep for performance review</div>
+                </div>
+                
+                <div class="day-cell">
+                    <div class="day-label">19</div>
+                    <div class="event-item event-goal">Reflection Day</div>
+                </div>
+                
+                <div class="day-cell">
+                    <div class="day-label">20</div>
+                    <div class="event-item event-task">Personal Errand (Morning)</div>
+                </div>
+                
+                <div class="day-cell">
+                    <div class="day-label">21</div>
+                    <div class="event-item event-task">Plan Next Week's Goals</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

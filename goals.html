@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow Pro - Goals & Progress</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/heroicons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Specific CSS for Goals Page */
+        .goals-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            grid-column: 1 / -1;
+        }
+        .goals-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Two columns for goals and charts */
+            gap: 1.5rem;
+            grid-column: 1 / -1;
+        }
+        .goal-list-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .goal-card {
+            border-left: 5px solid var(--color-primary); /* Deep Blue for Goals */
+            padding: 1rem;
+        }
+        .goal-card h4 {
+            font-size: 1.25rem;
+            color: var(--color-primary);
+        }
+        .progress-meta {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        .progress-bar-container {
+            margin: 0.5rem 0 0.25rem 0;
+        }
+        .progress-bar {
+            background-color: var(--color-secondary); /* Teal for progress fill */
+        }
+        .milestone-item {
+            list-style: none;
+            font-size: 0.9rem;
+            padding: 0.25rem 0;
+            color: var(--color-text-secondary);
+        }
+        .milestone-item.completed-milestone {
+            color: var(--color-secondary);
+            text-decoration: line-through;
+            opacity: 0.8;
+        }
+        .chart-section {
+            padding: 1.5rem;
+            background-color: var(--color-card-background);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-card);
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <nav class="navbar">
+        <div class="logo">FocusFlow</div>
+        <div class="nav-links">
+            <a href="index.html"><i data-heroicons-name="home"></i> Home</a>
+            <a href="tasks.html"><i data-heroicons-name="clipboard-list"></i> Tasks</a>
+            <a href="goals.html" class="active"><i data-heroicons-name="chart-bar"></i> Goals</a>
+            <a href="habits.html"><i data-heroicons-name="check-circle"></i> Habits</a>
+        </div>
+        <div class="nav-settings">
+            <button id="theme-toggle" title="Toggle Theme"><i data-heroicons-name="sun"></i></button>
+            <a href="profile.html" class="profile-link"><i data-heroicons-name="user-circle"></i> Profile</a>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <div class="goals-header">
+            <h2 class="page-heading">Long-Term Goals & Visual Progress</h2>
+            <button class="cta-button"><i data-heroicons-name="plus" style="width: 1rem; height: 1rem; margin-right: 0.25rem;"></i> New Goal</button>
+        </div>
+
+        <div class="goals-grid">
+            <section class="goal-list-section">
+                <div class="card goal-card">
+                    <h4>Launch V1 of Personal Website</h4>
+                    <p class="progress-meta">Due: Q2 2026 | Priority: High</p>
+                    <div class="progress-bar-container"><div class="progress-bar" style="width: 80%;"></div></div>
+                    <ul style="padding-left: 1.25rem; margin-top: 0.5rem;">
+                        <li class="milestone-item completed-milestone">Define scope and features</li>
+                        <li class="milestone-item completed-milestone">Design basic layout</li>
+                        <li class="milestone-item">Complete backend integration</li>
+                        <li class="milestone-item">Test and bug fix</li>
+                    </ul>
+                    <button class="secondary-button" style="margin-top: 0.75rem;">Add Reflection</button>
+                </div>
+                
+                <div class="card goal-card">
+                    <h4>Complete Advanced Certification</h4>
+                    <p class="progress-meta">Due: December 2026 | Priority: Medium</p>
+                    <div class="progress-bar-container"><div class="progress-bar" style="width: 45%;"></div></div>
+                    <ul style="padding-left: 1.25rem; margin-top: 0.5rem;">
+                        <li class="milestone-item completed-milestone">Finish Module 1 & 2</li>
+                        <li class="milestone-item">Pass Mid-term Exam</li>
+                        <li class="milestone-item">Complete Capstone Project</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="chart-section">
+                <h3>Goal Completion Over Time</h3>
+                <p class="progress-meta">Visualizing goal velocity and milestones hit.</p>
+                <div style="height: 300px; width: 100%; margin-top: 1rem;">
+                    <canvas id="goalProgressChart"></canvas>
+                </div>
+                 
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Conceptual JS to render Chart.js chart for a professional look
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('goalProgressChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Progress Percentage',
+                        data: [10, 20, 40, 45, 60, 80], // Example data for "Website Launch" goal
+                        borderColor: '#1E3A8A', // Primary Blue
+                        backgroundColor: 'rgba(30, 58, 138, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true, max: 100, title: { display: true, text: 'Percent Complete' } }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

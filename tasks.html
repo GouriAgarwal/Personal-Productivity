@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow Pro - Tasks & To-Do</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/heroicons"></script>
+    <style>
+        /* Specific CSS for Tasks Page */
+        .tasks-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            grid-column: 1 / -1; /* Make header full width */
+        }
+        .task-list-container {
+            grid-column: 1 / -1; /* Make list container full width */
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background-color: var(--color-card-background);
+            border-radius: var(--border-radius);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid;
+            transition: transform 0.1s;
+        }
+        .task-item:hover {
+            transform: scale(1.005);
+        }
+        .task-details {
+            flex-grow: 1;
+            margin-left: 1rem;
+        }
+        .task-title {
+            font-weight: 600;
+        }
+        .task-meta {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+            margin-top: 0.2rem;
+        }
+        .task-category {
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.75rem;
+        }
+        .category-urgent { background-color: #F9731630; color: #F97316; } /* Accent */
+        .category-work { background-color: #1E3A8A30; color: #1E3A8A; } /* Primary */
+        .category-personal { background-color: #14B8A630; color: #14B8A6; } /* Secondary */
+
+        /* Completed Task Styling */
+        .task-item.completed {
+            opacity: 0.6;
+            border-left-color: var(--color-secondary);
+        }
+        .task-item.completed .task-title {
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <nav class="navbar">
+        <div class="logo">FocusFlow</div>
+        <div class="nav-links">
+            <a href="index.html"><i data-heroicons-name="home"></i> Home</a>
+            <a href="tasks.html" class="active"><i data-heroicons-name="clipboard-list"></i> Tasks</a>
+            <a href="goals.html"><i data-heroicons-name="chart-bar"></i> Goals</a>
+            <a href="habits.html"><i data-heroicons-name="check-circle"></i> Habits</a>
+        </div>
+        <div class="nav-settings">
+            <button id="theme-toggle" title="Toggle Theme"><i data-heroicons-name="sun"></i></button>
+            <a href="profile.html" class="profile-link"><i data-heroicons-name="user-circle"></i> Profile</a>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <div class="tasks-header">
+            <h2 class="page-heading">Your Active Tasks (5 Total)</h2>
+            <button class="cta-button"><i data-heroicons-name="plus" style="width: 1rem; height: 1rem; margin-right: 0.25rem;"></i> Add New Task</button>
+        </div>
+
+        <div class="task-list-container">
+            <div class="task-item" style="border-left-color: #F97316;">
+                <input type="checkbox">
+                <div class="task-details">
+                    <span class="task-title">Finalize Project Proposal</span>
+                    <div class="task-meta">
+                        <i data-heroicons-name="calendar" style="width: 1rem; height: 1rem;"></i> Deadline: Today, 5:00 PM
+                        <span class="task-category category-urgent">Urgent</span>
+                        <span class="task-category category-work">Work</span>
+                    </div>
+                </div>
+                <i data-heroicons-name="pencil-alt" class="icon-button" style="cursor: pointer; color: var(--color-primary);"></i>
+            </div>
+
+            <div class="task-item" style="border-left-color: #1E3A8A;">
+                <input type="checkbox">
+                <div class="task-details">
+                    <span class="task-title">Review team meeting minutes</span>
+                    <div class="task-meta">
+                        <i data-heroicons-name="calendar" style="width: 1rem; height: 1rem;"></i> Deadline: Tomorrow
+                        <span class="task-category category-work">Work</span>
+                    </div>
+                </div>
+                <i data-heroicons-name="pencil-alt" class="icon-button" style="cursor: pointer; color: var(--color-primary);"></i>
+            </div>
+            
+            <div class="task-item" style="border-left-color: #14B8A6;">
+                <input type="checkbox">
+                <div class="task-details">
+                    <span class="task-title">Schedule dentist appointment</span>
+                    <div class="task-meta">
+                        <i data-heroicons-name="calendar" style="width: 1rem; height: 1rem;"></i> Deadline: This Week
+                        <span class="task-category category-personal">Personal</span>
+                    </div>
+                </div>
+                <i data-heroicons-name="pencil-alt" class="icon-button" style="cursor: pointer; color: var(--color-primary);"></i>
+            </div>
+
+            <div class="task-item completed" style="border-left-color: #14B8A6;">
+                <input type="checkbox" checked>
+                <div class="task-details">
+                    <span class="task-title">Clean out inbox</span>
+                    <div class="task-meta">Completed: 2 hours ago</div>
+                </div>
+                <i data-heroicons-name="trash" class="icon-button" style="cursor: pointer; color: #EF4444;"></i>
+            </div>
+            
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

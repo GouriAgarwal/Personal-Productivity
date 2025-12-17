@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow Pro - Habit Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/heroicons"></script>
+    <style>
+        /* Specific CSS for Habits Page */
+        .habit-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .habit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .habit-card {
+            border-left: 5px solid var(--color-secondary);
+        }
+        .habit-card h4 {
+            font-size: 1.25rem;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+        .streak {
+            font-weight: 700;
+            color: var(--color-accent);
+            display: block;
+            margin-top: 0.5rem;
+        }
+        .week-chart {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--color-border);
+        }
+        .day-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            background-color: var(--color-background);
+            border: 1px solid var(--color-border);
+            cursor: pointer;
+            position: relative;
+            transition: background-color 0.2s;
+        }
+        .day-box.completed-day {
+            background-color: var(--color-secondary);
+            border-color: var(--color-secondary);
+        }
+        .day-box:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <nav class="navbar">
+        <div class="logo">FocusFlow</div>
+        <div class="nav-links">
+            <a href="index.html"><i data-heroicons-name="home"></i> Home</a>
+            <a href="tasks.html"><i data-heroicons-name="clipboard-list"></i> Tasks</a>
+            <a href="goals.html"><i data-heroicons-name="chart-bar"></i> Goals</a>
+            <a href="habits.html" class="active"><i data-heroicons-name="check-circle"></i> Habits</a>
+        </div>
+        <div class="nav-settings">
+            <button id="theme-toggle" title="Toggle Theme"><i data-heroicons-name="sun"></i></button>
+            <a href="profile.html" class="profile-link"><i data-heroicons-name="user-circle"></i> Profile</a>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <div class="habit-header">
+            <h2 class="page-heading">Daily & Weekly Habit Tracker</h2>
+            <button class="cta-button"><i data-heroicons-name="plus" style="width: 1rem; height: 1rem; margin-right: 0.25rem;"></i> New Habit</button>
+        </div>
+
+        <div class="habit-grid">
+            
+            <section class="card habit-card">
+                <h4>Meditate (10 minutes)</h4>
+                <p>Daily | Focus & Calm</p>
+                <span class="streak">🔥 14-Day Streak</span>
+                <div class="week-chart">
+                    <div class="day-box completed-day" title="Mon: Completed"></div>
+                    <div class="day-box completed-day" title="Tue: Completed"></div>
+                    <div class="day-box completed-day" title="Wed: Completed"></div>
+                    <div class="day-box" title="Thu: Pending"></div>
+                    <div class="day-box" title="Fri: Pending"></div>
+                    <div class="day-box" title="Sat: Pending"></div>
+                    <div class="day-box" title="Sun: Pending"></div>
+                </div>
+            </section>
+
+            <section class="card habit-card">
+                <h4>Exercise (30 minutes)</h4>
+                <p>3x per week | Health & Energy</p>
+                <span class="streak">🔥 4-Week Streak</span>
+                <div class="week-chart">
+                    <div class="day-box completed-day" title="Mon: Completed"></div>
+                    <div class="day-box" title="Tue: Pending"></div>
+                    <div class="day-box completed-day" title="Wed: Completed"></div>
+                    <div class="day-box" title="Thu: Pending"></div>
+                    <div class="day-box" title="Fri: Pending"></div>
+                    <div class="day-box" title="Sat: Pending"></div>
+                    <div class="day-box" title="Sun: Pending"></div>
+                </div>
+            </section>
+            
+            <section class="card habit-card">
+                <h4>Read (20 pages)</h4>
+                <p>Daily | Growth & Learning</p>
+                <span class="streak">⭐ 2-Day Streak</span>
+                <div class="week-chart">
+                    <div class="day-box completed-day" title="Mon: Completed"></div>
+                    <div class="day-box completed-day" title="Tue: Completed"></div>
+                    <div class="day-box completed-day" title="Wed: Completed"></div>
+                    <div class="day-box" title="Thu: Pending"></div>
+                    <div class="day-box" title="Fri: Pending"></div>
+                    <div class="day-box" title="Sat: Pending"></div>
+                    <div class="day-box" title="Sun: Pending"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

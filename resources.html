@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow Pro - Resources & Knowledge Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/heroicons"></script>
+    <style>
+        /* Specific CSS for Resources Page */
+        .resources-grid {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        .resource-card {
+            padding: 0; /* Remove padding from general card style */
+            overflow: hidden;
+            border-left: none; /* Remove side border */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+        }
+        .resource-header {
+            background-color: var(--color-secondary); /* Vibrant Teal Header */
+            color: white;
+            padding: 1rem 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        .resource-header i {
+            width: 1.5rem;
+            height: 1.5rem;
+            margin-right: 0.75rem;
+        }
+        .resource-body {
+            padding: 1.5rem;
+        }
+        .resource-meta {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 0.75rem;
+        }
+        .resource-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .resource-link:hover {
+            text-decoration: underline;
+        }
+        .resource-link i {
+            width: 1rem;
+            height: 1rem;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <nav class="navbar">
+        <div class="logo">FocusFlow</div>
+        <div class="nav-links">
+            <a href="index.html"><i data-heroicons-name="home"></i> Home</a>
+            <a href="tasks.html"><i data-heroicons-name="clipboard-list"></i> Tasks</a>
+            <a href="goals.html"><i data-heroicons-name="chart-bar"></i> Goals</a>
+            <a href="habits.html"><i data-heroicons-name="check-circle"></i> Habits</a>
+        </div>
+        <div class="nav-settings">
+            <button id="theme-toggle" title="Toggle Theme"><i data-heroicons-name="sun"></i></button>
+            <a href="profile.html" class="profile-link"><i data-heroicons-name="user-circle"></i> Profile</a>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <h2 class="page-heading" style="grid-column: 1 / -1; margin-bottom: 1.5rem;">📚 Knowledge Hub & Productivity Resources</h2>
+
+        <div class="resources-grid">
+            
+            <section class="card resource-card">
+                <div class="resource-header">
+                    <i data-heroicons-name="document-text"></i> Internal Article
+                </div>
+                <div class="resource-body">
+                    <h3>Mastering Time Blocking: The Key to Deep Work</h3>
+                    <p class="resource-meta">Productivity Tip | 5 min read</p>
+                    <p>Learn how to schedule every minute of your day for maximum focus and minimal distraction.</p>
+                    <a href="#" class="resource-link">
+                        Read More 
+                        <i data-heroicons-name="arrow-right"></i>
+                    </a>
+                </div>
+            </section>
+
+            <section class="card resource-card">
+                <div class="resource-header" style="background-color: var(--color-accent);">
+                    <i data-heroicons-name="external-link"></i> External Tool
+                </div>
+                <div class="resource-body">
+                    <h3>The Best Online Pomodoro Timer</h3>
+                    <p class="resource-meta">Tool Recommendation | Focus</p>
+                    <p>A simple, visual timer to implement the Pomodoro technique (25 min work, 5 min break).</p>
+                    <a href="https://example.com/pomodoro" target="_blank" class="resource-link">
+                        Go to Tool 
+                        <i data-heroicons-name="external-link"></i>
+                    </a>
+                </div>
+            </section>
+            
+            <section class="card resource-card">
+                <div class="resource-header">
+                    <i data-heroicons-name="document-text"></i> Internal Article
+                </div>
+                <div class="resource-body">
+                    <h3>SMART vs. WOOP: Choosing Your Goal Framework</h3>
+                    <p class="resource-meta">Goal Strategy | 7 min read</p>
+                    <p>A comparison of the two most effective methods for defining and achieving long-term objectives.</p>
+                    <a href="#" class="resource-link">
+                        Read More 
+                        <i data-heroicons-name="arrow-right"></i>
+                    </a>
+                </div>
+            </section>
+
+            <section class="card resource-card">
+                <div class="resource-header">
+                    <i data-heroicons-name="external-link"></i> External Resource
+                </div>
+                <div class="resource-body">
+                    <h3>Top 5 Newsletters for Productivity Geeks</h3>
+                    <p class="resource-meta">Curated List | Learning</p>
+                    <p>Curated list of newsletters to keep your inbox full of inspiration, not junk.</p>
+                    <a href="https://example.com/newsletters" target="_blank" class="resource-link">
+                        Explore List 
+                        <i data-heroicons-name="external-link"></i>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
